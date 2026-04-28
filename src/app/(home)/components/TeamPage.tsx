@@ -39,7 +39,7 @@ const TeamPage = () => {
         setTeam(json.results as RemoteUser[]);
       } catch (err) {
         console.error(err);
-        setError("Failed to load team.");
+        setError("Failed to load team members.");
       } finally {
         setIsLoading(false);
       }
@@ -49,44 +49,52 @@ const TeamPage = () => {
   }, []);
 
   return (
-    <section className="container mx-auto my-12 p-4">
-      <h1 className="text-3xl font-bold text-center mb-8">Our Team</h1>
+    <section id="team" className="py-20">
+      <div className="container mx-auto px-4">
+        <h2 className="mb-3 text-center text-3xl font-bold">Our Team</h2>
+        <p className="mb-12 text-center text-gray-500">
+          Meet the dedicated professionals behind Grestelina Hospital.
+        </p>
 
-      {isLoading && (
-        <div className="text-center py-12">
-          <p className="text-lg">Loading team...</p>
-        </div>
-      )}
+        {isLoading && (
+          <div className="flex justify-center py-16">
+            <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+          </div>
+        )}
 
-      {error && (
-        <div className="text-center text-red-600 py-6">{error}</div>
-      )}
+        {error && (
+          <p className="py-8 text-center text-red-500">{error}</p>
+        )}
 
-      {!isLoading && !error && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {team.map((user, idx) => {
-            const role = roles[idx % roles.length];
-            const name = `${user.name.first} ${user.name.last}`;
-            const bio = `${name} is a ${role} based in ${user.location.city}, ${user.location.country}. ${name} focuses on patient-centered care and collaboration.`;
+        {!isLoading && !error && (
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {team.map((user, idx) => {
+              const role = roles[idx % roles.length];
+              const name = `${user.name.first} ${user.name.last}`;
 
-            return (
-              <article key={user.login.uuid} className="p-6 bg-white rounded-lg shadow">
-                <img
-                  src={user.picture.large}
-                  alt={name}
-                  className="mx-auto mb-4 rounded-full w-28 h-28 object-cover"
-                />
-                <h3 className="font-semibold text-lg text-center">{name}</h3>
-                <p className="text-sm text-gray-600 text-center mb-3">{role}</p>
-                <p className="text-sm text-gray-700">{bio}</p>
-                <p className="mt-3 text-xs text-gray-500">Contact: {user.email}</p>
-              </article>
-            );
-          })}
-        </div>
-      )}
+              return (
+                <article
+                  key={user.login.uuid}
+                  className="group rounded-xl border bg-white p-6 shadow-sm transition hover:shadow-md"
+                >
+                  <img
+                    src={user.picture.large}
+                    alt={name}
+                    className="mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-4 ring-blue-100"
+                  />
+                  <h3 className="text-center text-lg font-semibold">{name}</h3>
+                  <p className="mb-3 text-center text-sm font-medium text-blue-600">{role}</p>
+                  <p className="text-center text-xs text-gray-400">
+                    {user.location.city}, {user.location.country}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </section>
   );
 };
 
-export default TeamPage
+export default TeamPage;
